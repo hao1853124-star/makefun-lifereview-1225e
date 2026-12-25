@@ -30,6 +30,14 @@ def read_review() -> str:
         raise SystemExit("review should open with its star rating")
     if review.count(".") != 1 or not review.endswith("."):
         raise SystemExit("review must land as exactly one sentence")
+    rating = review.split(":", 1)[0].strip().lower()
+    if rating not in {"one star", "two stars", "three stars", "four stars", "five stars"}:
+        raise SystemExit(f"unrecognised star rating: {rating!r}")
+    words = review.split()
+    if not 8 <= len(words) <= 32:
+        raise SystemExit(f"review is {len(words)} words, keep it a one-liner (8-32)")
+    if not review.isprintable():
+        raise SystemExit("review contains non-printable characters")
     return review
 
 
